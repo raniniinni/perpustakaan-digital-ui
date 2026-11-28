@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "title": "Dasar-Dasar Desain Antarmuka Pengguna",
+    "author": "Nadia Putri",
+    "category": "Desain UI/UX",
+    "isAvailable": true
+  },
+  {
+    "id": 2,
+    "title": "User Experience untuk Pemula",
+    "author": "Nabila Azzahra",
+    "category": "Desain UI/UX",
+    "isAvailable": false
+  },
+  {
+    "id": 3,
+    "title": "Arsitektur Informasi Perpustakaan Digital",
+    "author": "Rizky Pratama",
+    "category": "Perpustakaan Digital",
+    "isAvailable": false
+  },
+  {
+    "id": 4,
+    "title": "Panduan Pengelolaan Perpustakaan Digital",
+    "author": "Siti Maharani",
+    "category": "Perpustakaan Digital",
+    "isAvailable": true
+  },
+  {
+    "id": 5,
+    "title": "Metodologi Penelitian Ilmu Perpustakaan",
+    "author": "Aulia Rahman",
+    "category": "Penelitian",
+    "isAvailable": true
+  },
+  {
+    "id": 6,
+    "title": "Metode Penelitian Kualitatif",
+    "author": "Maya Anggraini",
+    "category": "Penelitian",
+    "isAvailable": false
+  },
+  {
+    "id": 7,
+    "title": "Dasar-Dasar Pemrograman Web",
+    "author": "Aditya Prakoso",
+    "category": "Teknologi",
+    "isAvailable": true
+  },
+  {
+    "id": 8,
+    "title": "Teknologi Informasi dalam Layanan Perpustakaan",
+    "author": "Arif Setiawan",
+    "category": "Teknologi",
+    "isAvailable": true
+  }
+]

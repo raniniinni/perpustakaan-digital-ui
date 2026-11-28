@@ -1,6 +1,8 @@
 
 import Link from "next/link";
+import booksData from "@/data/books.json";
 
+// Data kategori TemuPustaka
 const categories = [
   {
     name: "Desain UI/UX",
@@ -24,26 +26,10 @@ const categories = [
   },
 ];
 
-const recommendations = [
-  {
-    title: "Dasar-Dasar Desain Antarmuka Pengguna",
-    category: "UI/UX",
-    author: "Nadia Putri",
-    status: "Tersedia",
-  },
-  {
-    title: "Arsitektur Informasi Perpustakaan Digital",
-    category: "Perpustakaan Digital",
-    author: "Rizky Pratama",
-    status: "Dipinjam",
-  },
-  {
-    title: "Metodologi Penelitian Ilmu Perpustakaan",
-    category: "Penelitian",
-    author: "Aulia Rahman",
-    status: "Tersedia",
-  },
-];
+// Mengambil 3 koleksi rekomendasi dari data JSON
+const recommendations = booksData.filter((book) =>
+  [1, 3, 5].includes(book.id)
+);
 
 export default function HomePage() {
   return (
@@ -102,12 +88,16 @@ export default function HomePage() {
       </section>
 
       {/* Category Section */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <section
+        id="kategori"
+        className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8"
+      >
 
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-slate-900">
             Jelajahi Berdasarkan Kategori
           </h2>
+
           <p className="mt-2 text-sm text-slate-500">
             Pilih bidang yang ingin kamu pelajari.
           </p>
@@ -118,7 +108,7 @@ export default function HomePage() {
           {categories.map((category) => (
             <Link
               key={category.name}
-              href="/catalog"
+              href={`/catalog?category=${encodeURIComponent(category.name)}`}
               className="group rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg"
             >
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-50 text-3xl">
@@ -132,6 +122,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm leading-6 text-slate-500">
                 {category.description}
               </p>
+
             </Link>
           ))}
 
@@ -143,10 +134,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
 
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+
             <div>
               <h2 className="text-2xl font-bold text-slate-900">
                 Rekomendasi Koleksi
               </h2>
+
               <p className="mt-2 text-sm text-slate-500">
                 Referensi pilihan untuk mendukung kegiatan belajarmu.
               </p>
@@ -158,13 +151,14 @@ export default function HomePage() {
             >
               Lihat Semua Koleksi →
             </Link>
+
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
 
             {recommendations.map((book) => (
               <article
-                key={book.title}
+                key={book.id}
                 className="overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:-translate-y-1 hover:shadow-lg"
               >
 
@@ -175,19 +169,21 @@ export default function HomePage() {
                 <div className="p-5">
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
+
                     <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
                       {book.category}
                     </span>
 
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                        book.status === "Tersedia"
+                        book.isAvailable
                           ? "bg-green-100 text-green-700"
                           : "bg-red-100 text-red-700"
                       }`}
                     >
-                      {book.status}
+                      {book.isAvailable ? "Tersedia" : "Dipinjam"}
                     </span>
+
                   </div>
 
                   <h3 className="mt-4 text-lg font-bold leading-7 text-slate-900">
@@ -199,7 +195,7 @@ export default function HomePage() {
                   </p>
 
                   <Link
-                    href="/catalog"
+                    href={`/catalog?category=${encodeURIComponent(book.category)}`}
                     className="mt-5 inline-block text-sm font-semibold text-indigo-700 hover:text-indigo-900"
                   >
                     Jelajahi Katalog →
