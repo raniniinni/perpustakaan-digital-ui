@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -7,9 +6,10 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { label: "Beranda", href: "/" },
-  { label: "Katalog Digital", href: "/catalog" },
-  { label: "Profil & Layanan", href: "/about" },
-  { label: "Kontak & Bantuan", href: "/contact" },
+  { label: "Jelajahi", href: "/catalog" },
+  { label: "Rekomendasi", href: "/recommendations" },
+  { label: "Koleksi Saya", href: "/my-library" },
+  { label: "Bantuan", href: "/contact" },
 ];
 
 export default function Header() {
@@ -32,7 +32,10 @@ export default function Header() {
         {/* Navigasi Desktop */}
         <nav className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
 
             return (
               <Link
@@ -70,7 +73,10 @@ export default function Header() {
         <nav className="border-t border-gray-100 bg-white px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
 
               return (
                 <Link

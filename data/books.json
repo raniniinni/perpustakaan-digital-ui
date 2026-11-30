@@ -1,58 +1,107 @@
+
 [
   {
     "id": 1,
     "title": "Dasar-Dasar Desain Antarmuka Pengguna",
     "author": "Nadia Putri",
     "category": "Desain UI/UX",
-    "isAvailable": true
+    "isAvailable": true,
+    "difficulty": "Pemula",
+    "sourceType": "E-book",
+    "year": 2024,
+    "language": "Indonesia",
+    "subjects": ["desain UI", "antarmuka", "user interface", "desain pemula"],
+    "description": "Buku pengantar untuk memahami prinsip dasar desain antarmuka pengguna, elemen visual, dan penyusunan tampilan aplikasi."
   },
   {
     "id": 2,
     "title": "User Experience untuk Pemula",
     "author": "Nabila Azzahra",
     "category": "Desain UI/UX",
-    "isAvailable": false
+    "isAvailable": false,
+    "difficulty": "Pemula",
+    "sourceType": "E-book",
+    "year": 2023,
+    "language": "Indonesia",
+    "subjects": ["user experience", "UX", "pengalaman pengguna", "desain pemula"],
+    "description": "Referensi dasar untuk memahami pengalaman pengguna, kebutuhan pengguna, dan proses perancangan produk digital."
   },
   {
     "id": 3,
     "title": "Arsitektur Informasi Perpustakaan Digital",
     "author": "Rizky Pratama",
     "category": "Perpustakaan Digital",
-    "isAvailable": false
+    "isAvailable": false,
+    "difficulty": "Menengah",
+    "sourceType": "E-book",
+    "year": 2022,
+    "language": "Indonesia",
+    "subjects": ["arsitektur informasi", "perpustakaan digital", "organisasi informasi"],
+    "description": "Membahas struktur informasi, pengelompokan konten, navigasi, dan sistem temu kembali informasi pada perpustakaan digital."
   },
   {
     "id": 4,
     "title": "Panduan Pengelolaan Perpustakaan Digital",
     "author": "Siti Maharani",
     "category": "Perpustakaan Digital",
-    "isAvailable": true
+    "isAvailable": true,
+    "difficulty": "Pemula",
+    "sourceType": "E-book",
+    "year": 2024,
+    "language": "Indonesia",
+    "subjects": ["pengelolaan perpustakaan", "perpustakaan digital", "layanan digital"],
+    "description": "Panduan pengenalan pengelolaan koleksi, layanan, dan kegiatan operasional perpustakaan digital."
   },
   {
     "id": 5,
     "title": "Metodologi Penelitian Ilmu Perpustakaan",
     "author": "Aulia Rahman",
     "category": "Penelitian",
-    "isAvailable": true
+    "isAvailable": true,
+    "difficulty": "Menengah",
+    "sourceType": "E-book",
+    "year": 2023,
+    "language": "Indonesia",
+    "subjects": ["metodologi penelitian", "ilmu perpustakaan", "penelitian akademik"],
+    "description": "Membahas pendekatan, metode, dan tahapan penelitian dalam bidang ilmu perpustakaan dan informasi."
   },
   {
     "id": 6,
     "title": "Metode Penelitian Kualitatif",
     "author": "Maya Anggraini",
     "category": "Penelitian",
-    "isAvailable": false
+    "isAvailable": false,
+    "difficulty": "Menengah",
+    "sourceType": "Buku",
+    "year": 2021,
+    "language": "Indonesia",
+    "subjects": ["penelitian kualitatif", "metode penelitian", "wawancara"],
+    "description": "Referensi mengenai pendekatan penelitian kualitatif, teknik pengumpulan data, wawancara, dan analisis data."
   },
   {
     "id": 7,
     "title": "Dasar-Dasar Pemrograman Web",
     "author": "Aditya Prakoso",
     "category": "Teknologi",
-    "isAvailable": true
+    "isAvailable": true,
+    "difficulty": "Pemula",
+    "sourceType": "E-book",
+    "year": 2024,
+    "language": "Indonesia",
+    "subjects": ["pemrograman web", "HTML", "CSS", "JavaScript"],
+    "description": "Buku pengantar untuk mempelajari dasar pembuatan website dan teknologi pemrograman web."
   },
   {
     "id": 8,
     "title": "Teknologi Informasi dalam Layanan Perpustakaan",
     "author": "Arif Setiawan",
     "category": "Teknologi",
-    "isAvailable": true
+    "isAvailable": true,
+    "difficulty": "Lanjutan",
+    "sourceType": "Artikel",
+    "year": 2022,
+    "language": "Indonesia",
+    "subjects": ["teknologi informasi", "layanan perpustakaan", "otomasi perpustakaan"],
+    "description": "Membahas pemanfaatan teknologi informasi untuk mendukung layanan, sistem otomasi, dan pengembangan perpustakaan."
   }
 ]

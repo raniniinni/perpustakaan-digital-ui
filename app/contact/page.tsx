@@ -1,34 +1,51 @@
 
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 
 const helpItems = [
   {
     icon: "🔎",
-    question: "Bagaimana cara menemukan buku?",
+    question: "Bagaimana cara menemukan buku di TemuPustaka?",
     answer:
-      "Buka halaman Katalog Digital untuk menjelajahi berbagai koleksi berdasarkan kategori dan kebutuhan referensimu.",
+      "Buka halaman Jelajahi, kemudian ketik kebutuhan atau topik buku yang sedang kamu cari pada kolom pencarian. Contohnya, kamu bisa mengetik 'Aku butuh buku tentang desain UI untuk pemula'. TemuPustaka akan menampilkan koleksi yang sesuai dengan kata kunci tersebut.",
+  },
+  {
+    icon: "🎯",
+    question: "Bagaimana cara menggunakan filter pencarian?",
+    answer:
+      "Pada halaman Jelajahi, kamu dapat menggunakan filter berdasarkan topik, tingkat kesulitan, jenis sumber, tahun terbit, bahasa, dan ketersediaan buku. Filter tersebut membantu mempersempit hasil pencarian sesuai kebutuhanmu.",
   },
   {
     icon: "📚",
     question: "Apa saja koleksi yang tersedia?",
     answer:
-      "TemuPustaka menyediakan informasi koleksi berupa buku dan referensi digital dari berbagai bidang pembelajaran.",
+      "TemuPustaka menyediakan berbagai koleksi dan referensi pembelajaran, seperti buku tentang desain UI/UX, perpustakaan digital, penelitian, dan teknologi informasi.",
   },
   {
     icon: "📖",
     question: "Bagaimana mengetahui ketersediaan koleksi?",
     answer:
-      "Periksa informasi status pada kartu koleksi untuk mengetahui apakah koleksi tersedia atau sedang dipinjam.",
+      "Periksa informasi status pada kartu koleksi atau halaman detail buku. Status Tersedia menunjukkan bahwa buku tersedia, sedangkan status Dipinjam menunjukkan bahwa buku sedang tidak tersedia.",
+  },
+  {
+    icon: "⭐",
+    question: "Bagaimana cara menyimpan buku favorit?",
+    answer:
+      "Buka halaman detail buku yang ingin disimpan, kemudian tekan tombol 'Simpan ke Koleksi Saya'. Buku tersebut akan masuk ke halaman Koleksi Saya sehingga kamu dapat melihatnya kembali.",
   },
   {
     icon: "💡",
-    question: "Apa fungsi TemuPustaka?",
+    question: "Apa fungsi utama TemuPustaka?",
     answer:
-      "TemuPustaka membantu pengguna menemukan dan menjelajahi referensi digital sesuai topik yang ingin dipelajari.",
+      "TemuPustaka membantu pengguna menemukan dan menjelajahi referensi digital berdasarkan kebutuhan informasi. Pengguna dapat mencari buku, menggunakan filter, melihat detail koleksi, dan menyimpan buku favorit.",
   },
 ];
 
 export default function ContactPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
     <main className="min-h-screen flex-1 bg-slate-50">
 
@@ -75,26 +92,50 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mx-auto max-w-4xl space-y-4">
 
-          {helpItems.map((item) => (
-            <article
-              key={item.question}
-              className="rounded-2xl border border-gray-200 bg-white p-6 transition hover:border-indigo-300 hover:shadow-md"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-2xl">
-                {item.icon}
-              </div>
+          {helpItems.map((item, index) => {
+            const isOpen = openFaq === index;
 
-              <h3 className="mt-5 text-lg font-bold text-slate-900">
-                {item.question}
-              </h3>
+            return (
+              <article
+                key={item.question}
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-indigo-300 hover:shadow-md"
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(isOpen ? null : index)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 p-6 text-left"
+                >
+                  <div className="flex items-center gap-4">
 
-              <p className="mt-3 text-sm leading-7 text-slate-600">
-                {item.answer}
-              </p>
-            </article>
-          ))}
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-2xl">
+                      {item.icon}
+                    </div>
+
+                    <h3 className="text-base font-bold text-slate-900 sm:text-lg">
+                      {item.question}
+                    </h3>
+
+                  </div>
+
+                  <span className="shrink-0 text-2xl font-medium text-indigo-600">
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div className="border-t border-slate-100 px-6 pb-6 pt-4">
+                    <p className="pl-0 text-sm leading-7 text-slate-600 sm:pl-16">
+                      {item.answer}
+                    </p>
+                  </div>
+                )}
+
+              </article>
+            );
+          })}
 
         </div>
       </section>
